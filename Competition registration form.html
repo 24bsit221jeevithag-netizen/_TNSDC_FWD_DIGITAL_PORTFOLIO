@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competition Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      width: 420px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf4fc;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+    }
+    .section-title {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #007bff;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Competition Form</h2>
+    <form id="competitionForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" pattern="[0-9]{10}" required>
+
+      <label for="category">Competition Category</label>
+      <select id="category" required>
+        <option value="">--Select--</option>
+        <option>Quiz</option>
+        <option>Debate</option>
+        <option>Essay Writing</option>
+        <option>Sports</option>
+      </select>
+
+      <label for="message">Why do you want to participate?</label>
+      <textarea id="message" rows="3"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="output" class="output" style="display:none;"></div>
+  </div>
+
+  <script>
+    document.getElementById("competitionForm").addEventListener("submit", function(event){
+      event.preventDefault();
+
+      // Get values
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let phone = document.getElementById("phone").value;
+      let category = document.getElementById("category").value;
+      let message = document.getElementById("message").value;
+
+      // Show output
+      let outputDiv = document.getElementById("output");
+      outputDiv.style.display = "block";
+      outputDiv.innerHTML = `
+        <h3>Submitted Details:</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Competition Category:</strong> ${category}</p>
+
+        <p class="section-title">Reason for Participation</p>
+        <p>${message || "Not provided"}</p>
+
+        <p class="section-title">Skills Implemented</p>
+        <ul>
+          <li><strong>HTML:</strong> Used for creating the form structure</li>
+          <li><strong>CSS:</strong> Used for styling the form and layout</li>
+          <li><strong>JavaScript:</strong> Used for form handling & displaying submitted details</li>
+        </ul>
+
+        <p class="section-title">Contact Me</p>
+        <p><strong>Jeevitha G</strong><br>
+        Email id: 24bsit221jeevithag@skacas.ac.in</p>
+      `;
+    });
+  </script>
+</body>
+</html>
